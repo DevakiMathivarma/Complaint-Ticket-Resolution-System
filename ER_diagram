@@ -1,0 +1,68 @@
++------------------+
+|      USERS       |
++------------------+
+| id (PK)          |
+| name             |
+| email (UNIQUE)   |
+| password         |
+| role             |
+| created_at       |
++------------------+
+          |
+          | 1
+          |
+          | M
++------------------+
+|   COMPLAINTS     |
++------------------+
+| id (PK)          |
+| title            |
+| description      |
+| category         |
+| priority         |
+| status           |
+| customer_id (FK) |
+| created_at       |
+| updated_at       |
++------------------+
+          |
+          | 1
+          |
+          | 1
++------------------+
+|     TICKETS      |
++------------------+
+| id (PK)          |
+| complaint_id(FK) |
+| agent_id (FK)    |
+| assigned_at      |
+| created_at       |
++------------------+
+          |
+          | 1
+          |
+          | M
++----------------------+
+|     RESOLUTIONS      |
++----------------------+
+| id (PK)              |
+| ticket_id (FK)       |
+| resolution_note      |
+| resolved_by (FK)     |
+| resolved_at          |
++----------------------+
+
+          |
+          | 1
+          |
+          | M
++----------------------+
+|    TICKET_HISTORY    |
++----------------------+
+| id (PK)              |
+| ticket_id (FK)       |
+| action               |
+| performed_by (FK)    |
+| remarks              |
+| created_at           |
++----------------------+

@@ -1,0 +1,420 @@
+{
+  "info": {
+    "_postman_id": "complaint-ticket-system",
+    "name": "Complaint_Ticket_Resolution_System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "auth_apis",
+      "item": [
+        {
+          "name": "register_customer",
+          "request": {
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\":\"Devaki\",\n  \"email\":\"devaki@gmail.com\",\n  \"password\":\"Devaki@123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/register"
+            }
+          }
+        },
+        {
+          "name": "login_customer",
+          "request": {
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\":\"devaki@gmail.com\",\n  \"password\":\"Devaki@123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login"
+            }
+          }
+        },
+        {
+          "name": "login_admin",
+          "request": {
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\":\"admin@gmail.com\",\n  \"password\":\"Admin@123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login"
+            }
+          }
+        },
+        {
+          "name": "create_agent",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ADMIN_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\":\"Agent One\",\n  \"email\":\"agent@gmail.com\",\n  \"password\":\"Agent@123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/agents"
+            }
+          }
+        },
+        {
+          "name": "login_agent",
+          "request": {
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\":\"agent@gmail.com\",\n  \"password\":\"Agent@123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login"
+            }
+          }
+        },
+        {
+          "name": "get_users",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ADMIN_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/users"
+            }
+          }
+        },
+        {
+          "name": "get_agents",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ADMIN_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/agents"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "complaint_apis",
+      "item": [
+        {
+          "name": "create_complaint",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{CUSTOMER_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\":\"Internet Issue\",\n  \"description\":\"Internet disconnecting frequently\",\n  \"category\":\"Network\",\n  \"priority\":\"HIGH\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/complaints"
+            }
+          }
+        },
+        {
+          "name": "get_all_complaints",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{CUSTOMER_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/complaints"
+            }
+          }
+        },
+        {
+          "name": "get_complaint_by_id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{CUSTOMER_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/complaints/1"
+            }
+          }
+        },
+        {
+          "name": "update_complaint",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{CUSTOMER_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\":\"Internet Issue Updated\",\n  \"description\":\"Still disconnecting\",\n  \"category\":\"Network\",\n  \"priority\":\"HIGH\",\n  \"status\":\"OPEN\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/complaints/1"
+            }
+          }
+        },
+        {
+          "name": "delete_complaint",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{CUSTOMER_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/complaints/1"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ticket_apis",
+      "item": [
+        {
+          "name": "assign_ticket",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ADMIN_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/tickets/1/assign/2"
+            }
+          }
+        },
+        {
+          "name": "agent_tickets",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{AGENT_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/tickets/agent/2"
+            }
+          }
+        },
+        {
+          "name": "all_tickets",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ADMIN_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/tickets?page=1&limit=10"
+            }
+          }
+        },
+        {
+          "name": "filter_by_status",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ADMIN_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/tickets?status=open"
+            }
+          }
+        },
+        {
+          "name": "filter_by_priority",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ADMIN_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/tickets?priority=high"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "resolution_apis",
+      "item": [
+        {
+          "name": "add_resolution",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{AGENT_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"resolution_note\":\"Router restarted and issue fixed\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/tickets/1/resolution"
+            }
+          }
+        },
+        {
+          "name": "ticket_history",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ADMIN_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/tickets/1/history"
+            }
+          }
+        },
+        {
+          "name": "close_ticket",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ADMIN_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/tickets/1/close"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "report_apis",
+      "item": [
+        {
+          "name": "overdue_tickets",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ADMIN_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/reports/overdue-tickets"
+            }
+          }
+        },
+        {
+          "name": "sla_compliance",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ADMIN_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/reports/sla-compliance"
+            }
+          }
+        },
+        {
+          "name": "dashboard_report",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ADMIN_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/reports/dashboard"
+            }
+          }
+        },
+        {
+          "name": "agent_workload",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ADMIN_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/reports/agent-workload"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "ADMIN_TOKEN",
+      "value": ""
+    },
+    {
+      "key": "CUSTOMER_TOKEN",
+      "value": ""
+    },
+    {
+      "key": "AGENT_TOKEN",
+      "value": ""
+    }
+  ]
+}

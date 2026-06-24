@@ -1,0 +1,142 @@
+{
+  "users": [
+    {
+      "name": "System Admin",
+      "email": "systemadmin@gmail.com",
+      "password": "Admin@123",
+      "role": "ADMIN"
+    },
+    {
+      "name": "Rahul Kumar",
+      "email": "rahulkumar@gmail.com",
+      "password": "Customer@123",
+      "role": "CUSTOMER"
+    },
+    {
+      "name": "Priya Sharma",
+      "email": "priyasharma@gmail.com",
+      "password": "Customer@123",
+      "role": "CUSTOMER"
+    },
+    {
+      "name": "Arun Support",
+      "email": "arunsupport@gmail.com",
+      "password": "Agent@123",
+      "role": "AGENT"
+    },
+    {
+      "name": "Kavya Support",
+      "email": "kavyasupport@gmail.com",
+      "password": "Agent@123",
+      "role": "AGENT"
+    }
+  ],
+  "complaints": [
+    {
+      "title": "Laptop Not Starting",
+      "description": "Laptop fails to boot after system update",
+      "category": "Hardware",
+      "priority": "HIGH",
+      "status": "IN_PROGRESS",
+      "customer_id": 2
+    },
+    {
+      "title": "VPN Connection Failed",
+      "description": "Unable to connect to company VPN network",
+      "category": "Network",
+      "priority": "CRITICAL",
+      "status": "OPEN",
+      "customer_id": 2
+    },
+    {
+      "title": "Email Sync Issue",
+      "description": "Emails are not syncing across devices",
+      "category": "Software",
+      "priority": "MEDIUM",
+      "status": "RESOLVED",
+      "customer_id": 3
+    },
+    {
+      "title": "CRM Application Slow",
+      "description": "CRM application takes too long to load",
+      "category": "Performance",
+      "priority": "LOW",
+      "status": "CLOSED",
+      "customer_id": 3
+    }
+  ],
+  "tickets": [
+    {
+      "complaint_id": 1,
+      "agent_id": 4
+    },
+    {
+      "complaint_id": 2,
+      "agent_id": 4
+    },
+    {
+      "complaint_id": 3,
+      "agent_id": 5
+    },
+    {
+      "complaint_id": 4,
+      "agent_id": 5
+    }
+  ],
+  "resolutions": [
+    {
+      "ticket_id": 3,
+      "resolution_note": "Mailbox cache cleared and synchronization restored",
+      "resolved_by": 5
+    },
+    {
+      "ticket_id": 4,
+      "resolution_note": "Database indexing optimized and application performance improved",
+      "resolved_by": 5
+    }
+  ],
+  "ticket_history": [
+    {
+      "ticket_id": 1,
+      "action": "Ticket Assigned",
+      "performed_by": 1,
+      "remarks": "Assigned to Arun Support"
+    },
+    {
+      "ticket_id": 2,
+      "action": "Ticket Assigned",
+      "performed_by": 1,
+      "remarks": "Assigned to Arun Support"
+    },
+    {
+      "ticket_id": 3,
+      "action": "Ticket Assigned",
+      "performed_by": 1,
+      "remarks": "Assigned to Kavya Support"
+    },
+    {
+      "ticket_id": 3,
+      "action": "Ticket Resolved",
+      "performed_by": 5,
+      "remarks": "Mailbox cache cleared and synchronization restored"
+    },
+    {
+      "ticket_id": 4,
+      "action": "Ticket Assigned",
+      "performed_by": 1,
+      "remarks": "Assigned to Kavya Support"
+    },
+    {
+      "ticket_id": 4,
+      "action": "Ticket Resolved",
+      "performed_by": 5,
+      "remarks": "Performance issue fixed"
+    },
+    {
+      "ticket_id": 4,
+      "action": "Ticket Closed",
+      "performed_by": 1,
+      "remarks": "Ticket closed by admin"
+    }
+  ]
+}
